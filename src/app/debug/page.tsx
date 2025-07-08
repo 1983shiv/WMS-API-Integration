@@ -64,7 +64,7 @@ export default async function DebugPage() {
               </pre>
               <div className="mt-4 p-4 bg-yellow-50 rounded">
                 <p><strong>💡 Solution:</strong></p>
-                <p>The profiles table doesn't exist. You need to run the database setup script:</p>
+                <p>The profiles table doesn&apos;t exist. You need to run the database setup script:</p>
                 <ol className="list-decimal ml-6 mt-2">
                   <li>Go to your Supabase dashboard</li>
                   <li>Navigate to SQL Editor</li>

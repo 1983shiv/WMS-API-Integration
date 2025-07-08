@@ -44,7 +44,7 @@ export default function AdminClient() {
       }
 
       setClients(result.data || [])
-    } catch (err) {
+    } catch {
       setError('An unexpected error occurred')
     } finally {
       setLoading(false)
@@ -83,7 +83,7 @@ export default function AdminClient() {
       setEditingClient(null)
       setFormData({ email: '', fullName: '', role: 'client', mintsoftApiKey: '' })
       fetchClients()
-    } catch (err) {
+    } catch {
       setError('An unexpected error occurred')
     } finally {
       setLoading(false)
@@ -120,7 +120,7 @@ export default function AdminClient() {
       }
 
       fetchClients()
-    } catch (err) {
+    } catch {
       setError('An unexpected error occurred')
     } finally {
       setLoading(false)

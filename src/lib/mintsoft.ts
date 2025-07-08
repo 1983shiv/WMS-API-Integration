@@ -96,11 +96,11 @@ export class MintsoftApiClient {
   }
 
   // Add more methods as needed for other Mintsoft API endpoints
-  async getInventory(): Promise<MintsoftApiResponse<any>> {
-    return this.makeRequest<any>('/inventory');
+  async getInventory(): Promise<MintsoftApiResponse<Record<string, unknown>>> {
+    return this.makeRequest<Record<string, unknown>>('/inventory');
   }
 
-  async getCustomers(): Promise<MintsoftApiResponse<any>> {
-    return this.makeRequest<any>('/customers');
+  async getCustomers(): Promise<MintsoftApiResponse<Record<string, unknown>>> {
+    return this.makeRequest<Record<string, unknown>>('/customers');
   }
 }

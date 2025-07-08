@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { Input } from '@/components/ui/Input'
@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/Button'
 import { Card, CardContent, CardHeader } from '@/components/ui/Card'
 import { createClient } from '@/lib/supabase/client'
 
-export default function LoginPage() {
+function LoginForm() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
@@ -41,7 +41,7 @@ export default function LoginPage() {
         router.push(redirectTo)
         router.refresh()
       }
-    } catch (err) {
+    } catch {
       setError('An unexpected error occurred')
     } finally {
       setLoading(false)
@@ -70,7 +70,7 @@ export default function LoginPage() {
       }
 
       setMagicLinkSent(true)
-    } catch (err) {
+    } catch {
       setError('An unexpected error occurred')
     } finally {
       setLoading(false)
@@ -89,7 +89,7 @@ export default function LoginPage() {
           <CardContent>
             <div className="text-center">
               <p className="text-gray-600 dark:text-gray-400 mb-4">
-                We've sent a magic link to <strong>{email}</strong>
+                We&apos;ve sent a magic link to <strong>{email}</strong>
               </p>
               <p className="text-sm text-gray-500 dark:text-gray-500 mb-6">
                 Click the link in the email to sign in to your account.
@@ -180,7 +180,7 @@ export default function LoginPage() {
 
               <div>
                 <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-                  Enter your email address and we'll send you a magic link to sign in.
+                  Enter your email address and we&apos;ll send you a magic link to sign in.
                 </p>
                 <Input
                   label="Email address"
@@ -214,5 +214,21 @@ export default function LoginPage() {
         </CardContent>
       </Card>
     </div>
+  )
+}
+
+function LoginPageLoading() {
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900">
+      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+    </div>
+  )
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<LoginPageLoading />}>
+      <LoginForm />
+    </Suspense>
   )
 }

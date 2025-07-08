@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { Card, CardContent, CardHeader } from '@/components/ui/Card'
@@ -28,7 +28,7 @@ export default function DashboardClient({ profile }: Props) {
 
   const router = useRouter()
 
-  const fetchOrders = async () => {
+  const fetchOrders = useCallback(async () => {
     setLoading(true)
     setError('')
 
@@ -50,12 +50,12 @@ export default function DashboardClient({ profile }: Props) {
       }
 
       setOrders(result.data || [])
-    } catch (err) {
+    } catch {
       setError('An unexpected error occurred')
     } finally {
       setLoading(false)
     }
-  }
+  }, [searchParams])
 
   const handleLogout = async () => {
     try {
@@ -70,7 +70,7 @@ export default function DashboardClient({ profile }: Props) {
     if (profile.mintsoft_api_key) {
       fetchOrders()
     }
-  }, [profile.mintsoft_api_key])
+  }, [profile.mintsoft_api_key, fetchOrders])
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault()
@@ -121,7 +121,7 @@ export default function DashboardClient({ profile }: Props) {
               </p>
               <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-md p-4">
                 <p className="text-sm text-yellow-800 dark:text-yellow-200">
-                  <strong>Administrator:</strong> Use the admin panel to configure this user's Mintsoft API key.
+                  <strong>Administrator:</strong> Use the admin panel to configure this user&apos;s Mintsoft API key.
                 </p>
               </div>
             </CardContent>

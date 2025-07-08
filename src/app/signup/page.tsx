@@ -45,7 +45,7 @@ export default function SignupPage() {
       }
 
       setSuccess(true)
-    } catch (err) {
+    } catch {
       setError('An unexpected error occurred')
     } finally {
       setLoading(false)
@@ -64,7 +64,7 @@ export default function SignupPage() {
           <CardContent>
             <div className="text-center">
               <p className="text-gray-600 dark:text-gray-400 mb-4">
-                We've sent a verification link to <strong>{email}</strong>
+                We&apos;ve sent a verification link to <strong>{email}</strong>
               </p>
               <p className="text-sm text-gray-500 dark:text-gray-500 mb-6">
                 Click the link in the email to verify your account and complete the signup process.

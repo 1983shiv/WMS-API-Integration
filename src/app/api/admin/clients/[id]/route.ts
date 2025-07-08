@@ -96,7 +96,7 @@ export async function PUT(
     }
 
     // Update profile
-    const updateData: any = { updated_at: new Date().toISOString() }
+    const updateData: Record<string, unknown> = { updated_at: new Date().toISOString() }
     
     if (email) updateData.email = email
     if (fullName !== undefined) updateData.full_name = fullName
